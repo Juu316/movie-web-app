@@ -11,19 +11,19 @@
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 40 96% 40%; /* darker gold so text stays readable on light bg */
+    --primary: 35 90% 30%; /* brass: 5.4:1 on bg, 5.8:1 under white text */
     --primary-foreground: 0 0% 100%;
     --secondary: 220 16% 91%;
     --secondary-foreground: 222 47% 11%;
     --muted: 220 16% 91%;
     --muted-foreground: 220 9% 40%;
-    --accent: 348 83% 47%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 220 16% 91%;
+    --accent-foreground: 222 47% 11%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 13% 85%;
     --input: 220 13% 85%;
-    --ring: 40 96% 40%;
+    --ring: 35 90% 30%;
     --radius: 0.75rem;
     --chart-1: 48 100% 50%;
     --chart-2: 348 83% 47%;
@@ -44,7 +44,7 @@
     --secondary-foreground: 0 0% 98%;
     --muted: 222 20% 18%;
     --muted-foreground: 0 0% 63.9%;
-    --accent: 348 83% 47%;
+    --accent: 222 20% 15%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
@@ -66,5 +66,20 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Condensed headings read like poster billing blocks. */
+  h1,
+  h2 {
+    font-stretch: 80%;
+    text-wrap: balance;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

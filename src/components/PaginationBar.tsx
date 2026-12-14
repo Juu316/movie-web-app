@@ -7,6 +7,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { cn } from "@/lib/utils";
 
 interface PaginationBarProps {
   page: number;
@@ -33,26 +34,28 @@ export default function PaginationBar({ page, totalPages, pathname, query = {} }
     return `${pathname}?${params}`;
   };
   const disabled = "pointer-events-none opacity-50";
+  // Smaller targets on phones keep the bar on one line at 375px.
+  const arrow = "h-8 px-2 sm:h-10 sm:px-4";
 
   return (
     <Pagination className="my-8">
-      <PaginationContent className="flex-wrap justify-center">
+      <PaginationContent className="flex-wrap justify-center gap-0.5 sm:gap-1">
         <PaginationItem>
           <PaginationPrevious
             href={href(Math.max(page - 1, 1))}
             aria-disabled={page <= 1}
             tabIndex={page <= 1 ? -1 : undefined}
-            className={page <= 1 ? disabled : undefined}
+            className={cn(arrow, page <= 1 && disabled)}
           />
         </PaginationItem>
         {pageRange(page, totalPages).map((p, i) =>
           p === null ? (
             <PaginationItem key={`gap-${i}`}>
-              <PaginationEllipsis />
+              <PaginationEllipsis className="w-5 sm:w-9" />
             </PaginationItem>
           ) : (
             <PaginationItem key={p}>
-              <PaginationLink href={href(p)} isActive={p === page}>
+              <PaginationLink href={href(p)} isActive={p === page} className="h-8 w-8 sm:h-10 sm:w-10">
                 {p}
               </PaginationLink>
             </PaginationItem>
@@ -63,7 +66,7 @@ export default function PaginationBar({ page, totalPages, pathname, query = {} }
             href={href(Math.min(page + 1, totalPages))}
             aria-disabled={page >= totalPages}
             tabIndex={page >= totalPages ? -1 : undefined}
-            className={page >= totalPages ? disabled : undefined}
+            className={cn(arrow, page >= totalPages && disabled)}
           />
         </PaginationItem>
       </PaginationContent>

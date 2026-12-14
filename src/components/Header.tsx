@@ -138,7 +138,7 @@ function GenrePicker({ genres }: { genres: Genre[] }) {
         <ChevronDown className={cn("transition-transform", open && "rotate-180")} />
       </Button>
       {open && (
-        <div className="absolute left-0 mt-2 w-[min(480px,calc(100vw-2rem))] rounded-lg border bg-popover p-4 shadow-lg z-30">
+        <div className="fixed inset-x-4 top-[66px] z-30 max-h-[70vh] overflow-y-auto rounded-lg border bg-popover p-4 text-popover-foreground shadow-lg lg:absolute lg:inset-x-auto lg:left-0 lg:top-auto lg:mt-2 lg:w-[480px]">
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-1">
             {genres.map((genre) => (
               <Button
@@ -222,7 +222,7 @@ export default function Header({ genres }: { genres: Genre[] }) {
             );
           })}
           <GenrePicker genres={genres} />
-          <SearchBox className="hidden md:block w-[340px] ml-2" />
+          <SearchBox className="hidden md:block md:w-52 lg:w-80 ml-2" />
         </nav>
 
         <div className="flex items-center gap-2">

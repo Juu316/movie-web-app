@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import MediaGrid from "./MediaGrid";
+import { STAR } from "./ui/rating";
 import { tmdbImage } from "@/lib/image";
 import type { MediaDetails } from "@/types/media";
 
@@ -19,7 +20,7 @@ function Fact({ label, value }: { label: string; value: React.ReactNode }) {
   if (!value) return null;
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wide text-muted-foreground">{label}</dt>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="text-sm text-foreground">{value}</dd>
     </div>
   );
@@ -53,9 +54,9 @@ export default function MediaDetailsView({ data }: { data: MediaDetails }) {
             className="mx-auto md:mx-0 h-auto w-[220px] md:w-[300px] shrink-0 self-start rounded-2xl shadow-lg"
           />
 
-          <div className="flex-1 space-y-5">
+          <div className="min-w-0 flex-1 space-y-5">
             <div>
-              <h1 className="text-3xl md:text-4xl font-bold">
+              <h1 className="break-words text-3xl md:text-5xl font-bold">
                 {data.title}{" "}
                 {data.date && (
                   <span className="font-normal text-muted-foreground">({data.date.slice(0, 4)})</span>
@@ -66,7 +67,7 @@ export default function MediaDetailsView({ data }: { data: MediaDetails }) {
 
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1 text-lg font-semibold">
-                <Star className="size-5 fill-yellow-300 stroke-yellow-300" />
+                <Star className={`size-5 ${STAR}`} aria-hidden />
                 {data.rating.toFixed(1)}
                 <span className="text-sm font-normal text-muted-foreground">
                   /10 · {data.voteCount.toLocaleString()} votes
@@ -88,7 +89,7 @@ export default function MediaDetailsView({ data }: { data: MediaDetails }) {
               )}
             </div>
 
-            {data.overview && <p className="text-lg leading-relaxed">{data.overview}</p>}
+            {data.overview && <p className="max-w-3xl text-lg leading-relaxed">{data.overview}</p>}
 
             <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               <Fact label={isTv ? "First aired" : "Release date"} value={data.date} />
@@ -106,7 +107,7 @@ export default function MediaDetailsView({ data }: { data: MediaDetails }) {
 
             {data.cast.length > 0 && (
               <div>
-                <h2 className="mb-2 text-sm uppercase tracking-wide text-muted-foreground">Cast</h2>
+                <h2 className="mb-2 text-sm text-muted-foreground">Cast</h2>
                 <ul className="flex gap-3 overflow-x-auto pb-2">
                   {data.cast.map((c) => (
                     <li key={c.id} className="w-20 shrink-0 text-center">
@@ -131,7 +132,7 @@ export default function MediaDetailsView({ data }: { data: MediaDetails }) {
       <div className="max-w-screen-xl mx-auto px-4">
         {data.trailerKey && (
           <section className="mb-10">
-            <h2 className="mb-4 text-2xl font-semibold">Trailer</h2>
+            <h2 className="mb-4 text-2xl font-bold">Trailer</h2>
             <div className="aspect-video w-full overflow-hidden rounded-xl">
               <iframe
                 className="h-full w-full"

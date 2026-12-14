@@ -26,7 +26,7 @@ export function MediaCard({ item, showType }: { item: MediaItem; showType?: bool
           alt={item.title}
           src={tmdbImage(item.poster, "w342")}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
           sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
         />
         {showType && (
@@ -53,12 +53,12 @@ export default function MediaGrid({
 }: MediaGridProps) {
   return (
     <section className="space-y-4 mb-10">
-      <div className="flex items-center justify-between">
-        <h2 className="text-foreground text-2xl font-semibold">{title}</h2>
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="min-w-0 break-words text-foreground text-2xl font-bold">{title}</h2>
         {seeMoreHref && (
           <Link
             href={seeMoreHref}
-            className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline">
             See more <ArrowRight className="size-4" />
           </Link>
         )}

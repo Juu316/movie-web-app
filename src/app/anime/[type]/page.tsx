@@ -40,7 +40,7 @@ export default async function AnimeListPage({ params, searchParams }: Props) {
             {LABELS[t]}
           </Link>
         ))}
-        <span className="mx-1 w-px bg-border" />
+        <span className="mx-1 hidden w-px bg-border sm:block" />
         {(Object.entries(ANIME_SORTS) as [AnimeSort, string][]).map(([key, label]) => (
           <Link
             key={key}
