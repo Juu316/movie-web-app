@@ -31,6 +31,13 @@ Browse movies, TV series and anime with data from [TMDB](https://www.themoviedb.
 
 The token is read only on the server (`src/lib/tmdb.ts`). The browser never calls TMDB directly; live search goes through `/api/search`. `npm run build` needs a valid token, because the home and anime pages are prerendered.
 
+## Deploy (Railway)
+
+The app runs on [Railway](https://railway.com) with `next build` and `next start`. The service deploys from the `main` branch of this GitHub repo on every push. Set these service variables in Railway:
+
+- `TMDB_API_TOKEN`: needed at build time too, because `npm run build` prerenders pages.
+- `SITE_URL`: the public URL, for example the generated `*.up.railway.app` domain.
+
 ## How anime is fetched
 
 TMDB has no "anime" type. The app uses TMDB's discover endpoint with the Animation genre (id `16`) and Japanese original language:
